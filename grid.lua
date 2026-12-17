@@ -1,4 +1,3 @@
-
 Controls("touch")
 cursor("point")
 
@@ -36,7 +35,6 @@ end
 
 end
 
-
 local function collision(gx,gy,gw,gh,
 px,py,pw,ph)
 if gx +gw>px and
@@ -51,13 +49,13 @@ end
 
 function Grid:move(minX,maxX,minY,maxY)
 if btnp(2)then
-self.x = math.min(self.x+4,maxX)
+ self.x = math.min(self.x+4,maxX)
 elseif btnp(1)then
-self.x = math.max(self.x-4,minX)
+ self.x = math.max(self.x-4,minX)
 elseif btnp(3)then
-self.y =math.max(self.y -4,minY)
+ self.y =math.max(self.y -4,minY)
 elseif btnp(4)then
-self.y =math.min(self.y+4,maxY)
+ self.y =math.min(self.y+4,maxY)
 end
 end
 local function restart(i)
@@ -66,6 +64,7 @@ m=m+1
 end
 
 generatePosition(1)
+
 local function call()
 for i,posicion in ipairs(posiciones)do
  if collision(grid_real.x,
@@ -78,9 +77,10 @@ break
 end
 end
 end
+
 function _update()
 
-grid_real:move(8,181,8,112)
+grid_real:move(7,181,7,113)
 
 local spriteId = mget(
 math.floor(
@@ -92,7 +92,12 @@ grid_real.y/8)
  call()
  if spriteId == 1
  or grid_real.x>=177
- or grid_real.y>=116 then
+ or grid_real.y>=116
+ or grid_real.x<8
+ or grid_real.y<8
+ or grid_real.y>112
+ 
+  then
  game.state["ended"]= true
  game.state["juego"]= false
  end
@@ -117,10 +122,13 @@ end
 color(7)
 print(m,10,10)
 
+print(grid_real.y,10,20)
 elseif game.state["ended"]then
 clear()
 color(7)
 print("GAME OVER",50,50)
-end
+
 end
 
+
+end
